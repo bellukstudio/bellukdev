@@ -117,7 +117,7 @@ export function DownloadPortfolioButton({ profile, skills, projects, experiences
           y += 4;
         });
       }
-      doc.save(`${profile.name.toLowerCase().replace(/\\s+/g, "-")}-portfolio.pdf`);
+      doc.save(`${profile.name.toLowerCase().replace(/\s+/g, "-")}-portfolio.pdf`);
     } finally {
       setIsGenerating(false);
     }
