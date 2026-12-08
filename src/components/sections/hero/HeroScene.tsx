@@ -146,7 +146,7 @@ export function HeroScene() {
         satellites.forEach((item, index) => {
           item.rotation.x += .008 + index * .0005;
           item.rotation.y += .01;
-          item.position.y += Math.sin(elapsed * .8 + index) * .0009;
+          item.position.y = Math.sin((index / 7) * Math.PI * 2) * (1.35 + (index % 3) * .22) + Math.sin(elapsed * .8 + index) * .055;
         });
         cubes.forEach((item, index) => { item.rotation.x += .002 + index * .0002; item.rotation.y += .003; });
         particles.rotation.y += .00022;
