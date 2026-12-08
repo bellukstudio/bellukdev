@@ -255,3 +255,47 @@ body {
   .project-cover-label { left: 18px; top: 18px; }
   .project-cover-arrow { right: 18px; bottom: 18px; }
 }
+
+
+/* Keep primary CTA labels readable over the dark button surface.
+   Legacy section color overrides must never turn these labels dark. */
+.portfolio-button-primary,
+.hero-section .portfolio-button-primary,
+.portfolio-section .portfolio-button-primary {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff;
+}
+.portfolio-button-primary svg { color: currentColor; flex: 0 0 auto; }
+
+/* Portrait and narrow project screenshots stay fully visible while a
+   softened, cropped duplicate fills the surrounding frame aesthetically. */
+.project-cover-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #e9e4da;
+}
+.project-cover-backdrop-image {
+  object-fit: cover !important;
+  transform: scale(1.12);
+  filter: blur(22px);
+  opacity: .34;
+}
+.project-cover-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(242,239,232,.35), rgba(233,228,218,.72));
+}
+.project-cover-inner {
+  z-index: 1;
+  background: rgba(255,253,248,.28);
+  backdrop-filter: blur(2px);
+}
+.project-cover-image {
+  object-fit: contain !important;
+  object-position: center;
+  padding: 8px;
+  filter: drop-shadow(0 8px 18px rgba(23,25,22,.12));
+}
+.project-cover-label, .project-cover-arrow { z-index: 2; }
