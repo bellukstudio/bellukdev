@@ -3,7 +3,7 @@ import { HeroContent } from "@/components/sections/hero/HeroContent";
 import { HeroImage } from "@/components/sections/hero/HeroImage";
 import { HeroButtons } from "@/components/sections/hero/HeroButtons";
 import { HeroScene } from "@/components/sections/hero/HeroScene";
-import { ArrowDown, ArrowUpRight, CircleDot } from "lucide-react";
+import { ArrowDown, CircleDot } from "lucide-react";
 
 export async function Hero() {
   const { data: profile, error } = await getProfile();

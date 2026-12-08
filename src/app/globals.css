@@ -103,7 +103,7 @@ body {
 .hero-section .text-white,.portfolio-section .text-white,.portfolio-section .text-slate-100,.portfolio-section .text-slate-200,.portfolio-section .text-slate-300 { color:var(--ink) !important; }
 .hero-section .text-slate-400,.hero-section .text-slate-500,.portfolio-section .text-slate-400,.portfolio-section .text-slate-500 { color:var(--muted) !important; }
 .hero-section .text-cyan-300,.hero-section .text-cyan-200,.hero-section .text-cyan-100 { color:var(--blue) !important; }
-.portfolio-section .text-cyan-300,.portfolio-section .text-cyan-200,.portfolio-section .text-cyan-100,.portfolio-section .text-violet-200 { color:var(--blue) !important; }
+.portfolio-section .text-cyan-300,.portfolio-section .text-cyan-200,.portfolio-section .text-cyan-100,.portfolio-section .text-violet-200,.portfolio-section .text-neon-green,.hero-section .text-neon-green { color:var(--blue) !important; }
 .portfolio-section .border-white\/10,.portfolio-section .border-white\/\[0\.08\],.portfolio-section .border-white\/\[0\.09\] { border-color:var(--line) !important; }
 .portfolio-section .bg-slate-900\/80,.portfolio-section .bg-slate-950\/55 { background:#e6e2d9 !important; }
 .portfolio-section .bg-\[\#080d16\] { background:var(--paper-deep) !important; }
