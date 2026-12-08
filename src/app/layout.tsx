@@ -1,57 +1,25 @@
 import type { Metadata } from "next";
-import { Orbitron, Rajdhani, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { AnimatedBackground } from "@/components/animations/AnimatedBackground";
 
-const display = Orbitron({
-  subsets: ["latin"],
-  weight: ["500", "700", "900"],
-  variable: "--font-display",
-});
-
-const body = Rajdhani({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-});
+const display = Space_Grotesk({ subsets:["latin"], weight:["400","500","600","700"], variable:"--font-display" });
+const body = DM_Sans({ subsets:["latin"], weight:["400","500","600","700"], variable:"--font-body" });
+const mono = IBM_Plex_Mono({ subsets:["latin"], weight:["400","500","600"], variable:"--font-mono" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://example.com"),
-  title: {
-    default: "Cyber Portfolio",
-    template: "%s · Cyber Portfolio",
-  },
-  description:
-    "A cyberpunk-themed developer portfolio — projects, experience, and skills.",
-  openGraph: {
-    title: "Cyber Portfolio",
-    description:
-      "A cyberpunk-themed developer portfolio — projects, experience, and skills.",
-    type: "website",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  metadataBase: new URL("https://bellukstudio.my.id"),
+  title: { default:"Lukman Akbar — Digital Craft & Engineering", template:"%s · Lukman Akbar" },
+  description:"Portfolio of Lukman Akbar — software engineer crafting thoughtful digital products across web, mobile, and backend systems.",
+  openGraph:{ title:"Lukman Akbar — Digital Craft & Engineering", description:"Selected work, skills, and experience.", type:"website" },
+  robots:{ index:true, follow:true },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body className="font-body">
-        <AnimatedBackground />
         <Navbar />
         <main>{children}</main>
         <Footer />

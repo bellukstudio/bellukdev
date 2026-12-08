@@ -2,11 +2,11 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/[0.08] px-6 py-9">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-        <Link href="#hero" className="font-display text-sm tracking-wide text-white">BELLUK<span className="text-cyan-300">.DEV</span></Link>
-        <p className="font-mono text-[10px] tracking-[.12em] text-slate-500">CRAFTED WITH NEXT.JS · THREE.JS · SUPABASE <span className="text-cyan-300">— {new Date().getFullYear()}</span></p>
-        <Link href="#hero" className="font-mono text-[10px] text-slate-500 transition-colors hover:text-cyan-200">BACK TO TOP ↑</Link>
+    <footer className="border-t border-black/10 bg-[#e9e4da] px-6 py-9">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
+        <Link href="#hero" className="font-display text-sm font-bold tracking-tight text-[#171916]">LUKMAN<span className="text-[#244de0]">.DEV</span></Link>
+        <p className="font-mono text-[9px] tracking-[.12em] text-[#686c63]">DESIGNED WITH INTENTION · BUILT WITH CODE · {new Date().getFullYear()}</p>
+        <Link href="#hero" className="font-mono text-[10px] text-[#686c63] transition-colors hover:text-[#244de0]">BACK TO TOP ↑</Link>
       </div>
     </footer>
   );
