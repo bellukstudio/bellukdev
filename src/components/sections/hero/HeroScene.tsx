@@ -25,15 +25,21 @@ export function HeroScene() {
     const main = new THREE.Group();
     sculpture.add(main);
 
+    const knotMaterial = new THREE.MeshPhysicalMaterial({
+      color:0xe96a3c, metalness:.38, roughness:.22, clearcoat:1, clearcoatRoughness:.12
+    });
     const knot = new THREE.Mesh(
       new THREE.TorusKnotGeometry(1.02,.34,180,24,2,3),
-      new THREE.MeshPhysicalMaterial({ color:0xf06b3d, metalness:.38, roughness:.22, clearcoat:1, clearcoatRoughness:.12 })
+      knotMaterial
     );
     main.add(knot);
 
+    const orbMaterial = new THREE.MeshPhysicalMaterial({
+      color:0x3158e8, metalness:.12, roughness:.08, transmission:.35, thickness:1.5, clearcoat:1, clearcoatRoughness:.08
+    });
     const glassOrb = new THREE.Mesh(
       new THREE.SphereGeometry(.57,48,48),
-      new THREE.MeshPhysicalMaterial({ color:0x3158e8, metalness:.12, roughness:.08, transmission:.35, thickness:1.5, clearcoat:1, clearcoatRoughness:.08 })
+      orbMaterial
     );
     glassOrb.position.set(.12,.05,.05);
     main.add(glassOrb);
@@ -69,6 +75,22 @@ export function HeroScene() {
     fill.position.set(-3,-2,3); scene.add(fill);
     const warm = new THREE.PointLight(0xff9a69,28,8);
     warm.position.set(2,-3,-2); scene.add(warm);
+
+    // Keep the sculpture vivid against both paper and dark backgrounds.
+    const applyTheme = () => {
+      const dark = document.documentElement.classList.contains("dark");
+      knotMaterial.color.set(dark ? 0xff8254 : 0xe96a3c);
+      knotMaterial.emissive.set(dark ? 0x431607 : 0x000000);
+      knotMaterial.emissiveIntensity = dark ? .16 : 0;
+      orbMaterial.color.set(dark ? 0x6480ff : 0x3158e8);
+      orbMaterial.emissive.set(dark ? 0x101b58 : 0x000000);
+      orbMaterial.emissiveIntensity = dark ? .13 : 0;
+      fill.color.set(dark ? 0x7890ff : 0x526ff5);
+      warm.color.set(dark ? 0xffad7f : 0xff9a69);
+    };
+    applyTheme();
+    const themeObserver = new MutationObserver(applyTheme);
+    themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
 
     const count=190, positions=new Float32Array(count*3);
     for(let i=0;i<count;i++){
@@ -116,7 +138,7 @@ export function HeroScene() {
     };
     animate();
     return ()=>{
-      cancelAnimationFrame(frame);intersection.disconnect();resizeObserver.disconnect();
+      cancelAnimationFrame(frame);intersection.disconnect();resizeObserver.disconnect();themeObserver.disconnect();
       host.removeEventListener("pointermove",onPointer);host.removeEventListener("pointerleave",onLeave);
       scene.traverse((object)=>{
         if(object instanceof THREE.Mesh||object instanceof THREE.Points){

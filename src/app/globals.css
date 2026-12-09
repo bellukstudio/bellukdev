@@ -494,3 +494,58 @@ html.dark .portfolio-footer a:hover { color: var(--blue) !important; }
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle { transition: none; }
 }
+
+
+/* Hero glass labels need their own contrast in dark mode. */
+.hero-glass [class~="text-slate-900"] { color: #20251f !important; }
+html.dark .hero-glass [class~="text-slate-900"] { color: #f1f2e9 !important; }
+
+/* Three.js sculpture has a theme-aware material palette; this subtle
+   radial surface keeps its transparent canvas defined in either theme. */
+.hero-scene {
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 48%, rgba(36,77,224,.045), transparent 68%);
+}
+html.dark .hero-scene {
+  background: radial-gradient(ellipse at 50% 48%, rgba(145,170,255,.09), transparent 68%);
+}
+
+/* Experience media and copy use dedicated tokens instead of low-contrast
+   Tailwind accent shades that were designed for a dark background. */
+.experience-logo-frame {
+  border: 1px solid rgba(23,25,22,.12);
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(23,25,22,.08);
+}
+.experience-role { color: #171916 !important; }
+.experience-company { color: #686c63 !important; }
+.experience-description-heading {
+  color: #244de0 !important;
+  -webkit-text-fill-color: #244de0;
+}
+.experience-description-copy { color: #62675f !important; }
+.experience-date {
+  color: #344aa6 !important;
+  border-color: rgba(36,77,224,.2) !important;
+  background: rgba(36,77,224,.055) !important;
+}
+.experience-index { color: #74796f !important; }
+
+html.dark .experience-logo-frame {
+  border-color: rgba(255,255,255,.18);
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(0,0,0,.3);
+}
+html.dark .experience-role { color: #f1f2e9 !important; }
+html.dark .experience-company { color: #b5beb3 !important; }
+html.dark .experience-description-heading {
+  color: #b8c7ff !important;
+  -webkit-text-fill-color: #b8c7ff;
+}
+html.dark .experience-description-copy { color: #c1c9be !important; }
+html.dark .experience-date {
+  color: #cad5ff !important;
+  border-color: rgba(145,170,255,.27) !important;
+  background: rgba(145,170,255,.09) !important;
+}
+html.dark .experience-index { color: #a0aa9d !important; }
